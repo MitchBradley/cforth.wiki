@@ -26,15 +26,15 @@ The way to trick WSL into running 32-bit binaries is to use qemu - a program tha
 Here's how to [set up WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) .  I use the Debian distro because it has all I want and not much unnecessary stuff (Ubuntu is good too, but it includes a lot of desktop/UI stuff that you don't need when you already have Windows GUI stuff).
 
 After you have set that up, you can use the usual "sudo apt install ..." recipes to add whatever packages you end up needing.  To get the qemu stuff setup so you can run the 32-bit Forth to create target dictionaries, do this inside WSL:
-
-`sudo apt update`
-`sudo apt install qemu-user-static`
-`sudo update-binfmts --install i386 /usr/bin/qemu-i386-static \`
- `--magic '\x7fELF\x01\x01\x01\x03\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x03\x00\x01\x00\x00\x00' \`
- `--mask '\xff\xff\xff\xff\xff\xff\xff\xfc\xff\xff\xff\xff\xff\xff\xff\xff\xf8\xff\xff\xff\xff\xff\xff\xff'`
-`sudo service binfmt-support start`
-`sudo dpkg --add-architecture i386`
-`sudo apt update`
-`sudo apt install -y libc6:i386 libncurses5:i386 libstdc++6:i386 zlib1g:i386 zlib1g-dev:i386`
-
+```
+sudo apt update
+sudo apt install qemu-user-static
+sudo update-binfmts --install i386 /usr/bin/qemu-i386-static \
+ --magic '\x7fELF\x01\x01\x01\x03\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x03\x00\x01\x00\x00\x00' \
+ --mask '\xff\xff\xff\xff\xff\xff\xff\xfc\xff\xff\xff\xff\xff\xff\xff\xff\xf8\xff\xff\xff\xff\xff\xff\xff'
+sudo service binfmt-support start
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install -y libc6:i386 libncurses5:i386 libstdc++6:i386 zlib1g:i386 zlib1g-dev:i386
+```
 The instructions for setting up qemu came from [](https://thesofproject.github.io/latest/developer_guides/tech/compile_wsl.html) .  Many thanks to the "Sound Open Firmware" project for providing those instructions.  (Sound Open Firmware has no relation to the Open Firmware software that I developed; it's just a coincidence.)
